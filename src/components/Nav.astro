@@ -1,0 +1,40 @@
+---
+import Logo from './Logo.astro';
+---
+<header class="nav">
+  <div class="container inner">
+    <a href="#top" class="brand"><Logo /> letitcook</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist">Waitlist</a>
+      <a href="#download" class="btn btn-primary btn-sm">Download</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: rgba(10, 10, 11, .8);
+    backdrop-filter: saturate(150%) blur(12px);
+  }
+  .inner {
+    padding-block: 14px;
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; font-weight: 600; letter-spacing: -0.01em;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 14px; }
+  nav a:not(.btn) { color: var(--muted); text-decoration: none; }
+  nav a:not(.btn):hover { color: var(--text-strong); }
+  @media (max-width: 640px) {
+    nav { gap: 16px; }
+    nav a:not(.btn):not([href="#waitlist"]) { display: none; }
+  }
+</style>

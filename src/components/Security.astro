@@ -1,0 +1,31 @@
+---
+const rows = [
+  ['Minimal helper', 'A signed helper that can toggle one power setting. No shell, no arbitrary commands.'],
+  ['Always restored', 'Normal sleep returns if the app quits, crashes or the Mac restarts.'],
+  ['Private by design', 'Never reads your code, prompts, terminal output or API keys. No telemetry.'],
+  ['Clean uninstall', 'Removing the app removes the helper and every setting it changed.'],
+];
+---
+<section id="security" class="container wrap">
+  <div class="intro">
+    <h2 class="h2">Built to be trusted<br />with system access.</h2>
+    <p class="muted">Preventing lid-close sleep needs one privileged setting. Here's exactly how letitcook handles it.</p>
+  </div>
+  <dl>
+    {rows.map(([k, v]) => (
+      <div class="row">
+        <dt>{k}</dt>
+        <dd class="muted">{v}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  .wrap { padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .intro { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  dl { flex: 1 1 520px; min-width: 0; margin: 0; border-bottom: 1px solid var(--line); }
+  .row { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  dt { flex: 0 0 180px; color: var(--text-strong); font-weight: 500; }
+  dd { flex: 1 1 260px; margin: 0; }
+</style>

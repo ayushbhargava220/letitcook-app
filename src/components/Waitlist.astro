@@ -1,0 +1,91 @@
+---
+// Posts to PUBLIC_WAITLIST_ENDPOINT (FormSubmit by default — see .env.example).
+---
+<div id="waitlist" class="waitlist">
+  <form data-waitlist novalidate>
+    <label for="wl-email">Join the waitlist — Windows support and Pro launch updates</label>
+    <div class="row">
+      <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+      <!-- Honeypot: real users never see or fill this -->
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+      <button type="submit" class="btn btn-accent">Join waitlist</button>
+    </div>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="done" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF7A45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+    You're on the list. We'll email you when it's ready.
+  </p>
+  <p class="note">No spam. One email when there's news.</p>
+</div>
+
+<style>
+  .waitlist {
+    width: 100%; max-width: 480px; margin-top: 18px; padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  form { display: flex; flex-direction: column; gap: 10px; }
+  label { font-size: 14px; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  input[type='email'] {
+    flex: 1 1 240px; min-height: 44px; padding: 0 14px;
+    border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--bg-panel); color: var(--text-strong); font: 400 15px var(--sans);
+  }
+  input[type='email']:focus { border-color: var(--accent); outline: none; }
+  .btn { min-height: 44px; }
+  .status { font-size: 13px; color: #ff9b78; min-height: 0; }
+  .status:empty { display: none; }
+  .done {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; color: var(--text-strong);
+  }
+  .done[hidden] { display: none; }
+  .note { font-size: 12px; color: var(--faint); }
+</style>
+
+<script>
+  const ENDPOINT = import.meta.env.PUBLIC_WAITLIST_ENDPOINT as string | undefined;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-waitlist]')) {
+    const wrap = form.parentElement!;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button')!;
+    const done = wrap.querySelector<HTMLElement>('.done')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const email = (data.email || '').trim();
+
+      if (data._honey) return; // bot
+      if (!EMAIL_RE.test(email)) { status.textContent = 'Please enter a valid email.'; return; }
+      if (!ENDPOINT) { status.textContent = 'Waitlist is not configured yet.'; return; }
+
+      status.textContent = '';
+      button.disabled = true;
+      button.textContent = 'Joining…';
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email,
+            _subject: 'New letitcook waitlist signup',
+            _captcha: 'false',
+            _template: 'table',
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        done.hidden = false;
+      } catch {
+        status.textContent = 'Something went wrong. Please try again.';
+        button.disabled = false;
+        button.textContent = 'Join waitlist';
+      }
+    });
+  }
+</script>
