@@ -1,0 +1,76 @@
+---
+import Legal from '../layouts/Legal.astro';
+const OWNER = 'Ayush Bhargava';
+const CONTACT = 'ayushbhargava2205@gmail.com';
+const REFUND_DAYS = 14;
+---
+<Legal title="Terms of use" updated="3 December 2026">
+  <p>
+    These terms cover the letitcook Mac app and this website, made by {OWNER} in Bengaluru, India ("we", "us").
+    By downloading, installing or using letitcook, you agree to them.
+  </p>
+
+  <h2>Beta software</h2>
+  <p>
+    letitcook is in public beta. It may have bugs, and features may change. Beta builds aren't notarized by Apple,
+    so macOS asks you to confirm before opening the app the first time.
+  </p>
+
+  <h2>Your licence to use letitcook</h2>
+  <ul>
+    <li><strong>Free:</strong> you may use the free version on your own Macs, for personal or work use, at no cost.</li>
+    <li><strong>Pro (when available):</strong> a one-time purchase gives you a personal licence key that unlocks Pro features on Macs you use, including future updates of the same major version.</li>
+    <li>Please don't resell or publicly share licence keys, or remove the licence check from the app.</li>
+  </ul>
+
+  <h2>What the app changes on your Mac</h2>
+  <p>
+    With your permission, letitcook changes macOS's sleep setting so your Mac stays awake with the lid closed while
+    an AI agent is working, and restores normal sleep afterwards. A closed laptop that stays awake can get warm and
+    drain its battery. letitcook includes battery, temperature and time-limit cutoffs, but <strong>you're responsible
+    for how and where you use your Mac</strong>, such as keeping it ventilated and not leaving it running in a closed
+    bag for long periods.
+  </p>
+
+  <h2>Purchases and refunds (when Pro is available)</h2>
+  <ul>
+    <li>Prices are shown on this website and are one-time payments, not subscriptions.</li>
+    <li>Outside India, orders are processed by <strong>Paddle.com</strong>, our reseller and merchant of record, which also handles customer service for payments and returns under its own terms. In India, payments are processed by <strong>Razorpay</strong>.</li>
+    <li>If letitcook Pro doesn't work for you, ask for a refund within <strong>{REFUND_DAYS} days</strong> of purchase at <a href={`mailto:${CONTACT}`}>{CONTACT}</a> and we'll refund you in full.</li>
+  </ul>
+
+  <h2>Acceptable use</h2>
+  <p>Don't use letitcook or this website to break the law, to harm others' systems, or to try to bypass the licence check.</p>
+
+  <h2>No warranty</h2>
+  <p>
+    letitcook is provided "as is", without warranties of any kind, to the extent the law allows. We can't guarantee
+    it will work on every Mac, every macOS version or with every AI tool, or that your agent's task will complete.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent the law allows, we aren't liable for indirect or consequential losses, such as lost work, data or
+    profits, or damage from overheating or battery drain. Our total liability for any claim is limited to the amount
+    you paid us for letitcook in the 12 months before the claim. Nothing here limits rights you have under consumer
+    protection law that can't be excluded.
+  </p>
+
+  <h2>Trademarks</h2>
+  <p>
+    letitcook isn't affiliated with or endorsed by Anthropic, OpenAI, Cursor or Apple. Claude, Claude Code, Codex,
+    Cursor and macOS are trademarks of their respective owners.
+  </p>
+
+  <h2>Changes and ending these terms</h2>
+  <p>
+    We may update these terms as letitcook changes; the date at the top shows the latest version. You can stop
+    using letitcook at any time by uninstalling it.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of India, and the courts of Bengaluru, Karnataka have jurisdiction.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+</Legal>

@@ -1,16 +1,16 @@
 ---
-// India  -> ₹49 via Razorpay Payment Page (UPI, cards)
-// Others -> $5  via Paddle overlay checkout (cards, Apple Pay, PayPal)
-// Country comes from /api/geo (Vercel header); falls back to the browser's time zone.
+// Pro price by country: India -> ₹49, everyone else -> $5 (from /api/geo, time zone as fallback).
+// PUBLIC_PRO_MODE:
+//   "waitlist" (default) -> "Get Pro" opens a Pro waitlist modal (emails go to PUBLIC_WAITLIST_ENDPOINT)
+//   "checkout"           -> India: Razorpay Payment Page; others: Paddle overlay checkout
 const env = import.meta.env;
 const downloadUrl = env.PUBLIC_DOWNLOAD_URL || '#';
+const proMode = env.PUBLIC_PRO_MODE === 'checkout' ? 'checkout' : 'waitlist';
 const razorpayUrl = env.PUBLIC_RAZORPAY_PAGE_URL || '';
 const paddleToken = env.PUBLIC_PADDLE_CLIENT_TOKEN || '';
 const paddlePriceId = env.PUBLIC_PADDLE_PRICE_ID || '';
 const paddleEnv = env.PUBLIC_PADDLE_ENV || 'production';
-
-const PRICE_INR = '₹49';
-const PRICE_USD = '$5';
+const waitlistEndpoint = env.PUBLIC_WAITLIST_ENDPOINT || '';
 ---
 <section id="pricing" class="section">
   <div class="container section-pad stack">
@@ -20,7 +20,7 @@ const PRICE_USD = '$5';
     </div>
     <div class="plans">
       <div class="plan">
-        <div><p class="name">Free</p><p class="price">$0</p></div>
+        <div><p class="name">Free</p><p class="price" data-free>$0</p></div>
         <ul class="muted">
           <li>Lid-closed keep-awake while agents run</li>
           <li>Battery, thermal and time cutoffs</li>
@@ -32,6 +32,7 @@ const PRICE_USD = '$5';
       <div
         class="plan pro"
         data-pricing
+        data-mode={proMode}
         data-razorpay-url={razorpayUrl}
         data-paddle-token={paddleToken}
         data-paddle-price={paddlePriceId}
@@ -39,10 +40,7 @@ const PRICE_USD = '$5';
       >
         <div>
           <p class="name">Pro <span class="mono tag">LAUNCH PRICE</span></p>
-          <p class="price">
-            <span data-price-intl>{PRICE_USD}</span><span data-price-in hidden>{PRICE_INR}</span>
-            <span class="once">one-time</span>
-          </p>
+          <p class="price"><span data-price>$5</span> <span class="once">one-time</span></p>
         </div>
         <ul class="muted">
           <li>Everything in Free</li>
@@ -51,16 +49,41 @@ const PRICE_USD = '$5';
           <li>All future updates</li>
         </ul>
         <button type="button" class="btn btn-primary" data-buy>Get Pro</button>
-        <p class="fine">
-          <span data-note-intl>Cards, Apple Pay &amp; PayPal. Licence key emailed instantly.</span>
-          <span data-note-in hidden>UPI &amp; cards via Razorpay. Licence key emailed instantly.</span>
-          <button type="button" class="switch" data-switch>In India? Pay in ₹</button>
-        </p>
         <p class="error" role="alert" data-error hidden></p>
       </div>
     </div>
   </div>
 </section>
+
+<dialog class="pro-modal" data-pro-modal data-endpoint={waitlistEndpoint} aria-labelledby="pro-title">
+  <button type="button" class="close" data-close aria-label="Close">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  <div data-step-form>
+    <p class="mono kicker">PRO · COMING SOON</p>
+    <h2 id="pro-title">Get Pro the day it launches</h2>
+    <p class="muted">
+      Pro is almost ready. Join the Pro waitlist and we'll email you a launch-price link for
+      <strong data-price>$5</strong>. One-time, no subscription.
+    </p>
+    <form data-pro-form novalidate>
+      <label for="pro-email">Email</label>
+      <input id="pro-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+      <button type="submit" class="btn btn-primary">Join the Pro waitlist</button>
+      <p class="error" role="alert" data-form-error hidden></p>
+    </form>
+    <p class="fine">No spam. One email when Pro is ready. See our <a href="/privacy">privacy policy</a>.</p>
+  </div>
+  <div data-step-done hidden>
+    <div class="check" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>
+    </div>
+    <h2>You're on the Pro list</h2>
+    <p class="muted">We'll email you a launch-price link as soon as Pro is ready. Meanwhile, the free version is yours to use.</p>
+    <button type="button" class="btn btn-ghost" data-close>Done</button>
+  </div>
+</dialog>
 
 <style>
   .stack { display: flex; flex-direction: column; gap: 40px; }
@@ -74,18 +97,39 @@ const PRICE_USD = '$5';
   .name { color: var(--text-strong); font-weight: 600; }
   .tag { font-size: 12px; color: var(--accent); margin-left: 6px; }
   .price { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; color: var(--text-strong); }
-  .once { font-size: 15px; font-weight: 400; color: var(--faint); letter-spacing: 0; margin-left: 6px; }
+  .once { font-size: 15px; font-weight: 400; color: var(--faint); letter-spacing: 0; }
   ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
   li::before { content: '✓'; color: var(--text); margin-right: 10px; }
   .plan .btn { margin-top: auto; }
-  .fine { font-size: 13px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 10px; }
-  .switch {
-    background: none; border: 0; padding: 0; color: var(--muted); font: inherit;
-    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
-  }
-  .switch:hover { color: var(--text-strong); }
   .error { font-size: 13px; color: #ff9b78; }
   [hidden] { display: none !important; }
+
+  .pro-modal {
+    width: min(440px, calc(100vw - 32px)); padding: 32px; border-radius: 16px;
+    background: var(--bg-panel); color: var(--text); border: 1px solid var(--line-strong);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, .6);
+  }
+  .pro-modal::backdrop { background: rgba(5, 5, 6, .72); }
+  .pro-modal[open] { animation: rise .25s cubic-bezier(.2, .7, .2, 1); }
+  .pro-modal > div { display: flex; flex-direction: column; gap: 16px; }
+  .pro-modal h2 { font-size: 26px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; color: var(--text-strong); }
+  .pro-modal strong { color: var(--text); font-weight: 500; }
+  .kicker { font-size: 12px; color: var(--accent); }
+  .close {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 8px;
+    background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .close:hover { background: #1c1c1f; color: var(--text-strong); }
+  .pro-modal form { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .pro-modal label { font-size: 13px; color: var(--muted); }
+  .pro-modal input[type='email'] {
+    min-height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--bg); color: var(--text-strong); font: 400 15px var(--sans);
+  }
+  .pro-modal input[type='email']:focus { border-color: var(--accent); outline: none; }
+  .fine { font-size: 12px; color: var(--faint); }
+  .fine a { color: var(--muted); }
+  .check { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
 </style>
 
 <script>
@@ -96,39 +140,80 @@ const PRICE_USD = '$5';
   };
 
   const card = document.querySelector<HTMLElement>('[data-pricing]');
-  if (card) setup(card);
+  const modal = document.querySelector<HTMLDialogElement>('[data-pro-modal]');
+  if (card && modal) setup(card, modal);
 
-  function setup(card: HTMLElement) {
-    const { razorpayUrl, paddleToken, paddlePrice, paddleEnv } = card.dataset;
-    const $ = (sel: string) => card.querySelector<HTMLElement>(sel)!;
-    const errorEl = $('[data-error]');
+  function setup(card: HTMLElement, modal: HTMLDialogElement) {
+    const { mode, razorpayUrl, paddleToken, paddlePrice, paddleEnv } = card.dataset;
+    const errorEl = card.querySelector<HTMLElement>('[data-error]')!;
     let india = false;
 
-    function render() {
-      $('[data-price-in]').hidden = !india;
-      $('[data-price-intl]').hidden = india;
-      $('[data-note-in]').hidden = !india;
-      $('[data-note-intl]').hidden = india;
-      $('[data-switch]').textContent = india ? 'Outside India? Pay in $' : 'In India? Pay in ₹';
-    }
-
+    // ---- Price by country -------------------------------------------------
+    const render = () => {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-price]')) el.textContent = india ? '₹49' : '$5';
+      for (const el of document.querySelectorAll<HTMLElement>('[data-free]')) el.textContent = india ? '₹0' : '$0';
+    };
     const tzIndia = () => {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       return tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
     };
-
     fetch('/api/geo')
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((g: { country?: string }) => { india = g.country ? g.country === 'IN' : tzIndia(); })
       .catch(() => { india = tzIndia(); })
       .finally(render);
 
-    $('[data-switch]').addEventListener('click', () => { india = !india; render(); });
+    // ---- Pro waitlist modal ----------------------------------------------
+    const stepForm = modal.querySelector<HTMLElement>('[data-step-form]')!;
+    const stepDone = modal.querySelector<HTMLElement>('[data-step-done]')!;
+    const form = modal.querySelector<HTMLFormElement>('[data-pro-form]')!;
+    const formError = modal.querySelector<HTMLElement>('[data-form-error]')!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const endpoint = modal.dataset.endpoint;
 
-    const showError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
+    const openModal = () => {
+      formError.hidden = true;
+      modal.showModal(); // native dialog: focus trap, Esc to close, backdrop
+      modal.querySelector<HTMLInputElement>('#pro-email')?.focus();
+    };
+    for (const b of modal.querySelectorAll('[data-close]')) b.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); }); // click on backdrop
 
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const email = (data.email || '').trim();
+      if (data._honey) return;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        formError.textContent = 'Enter a valid email.'; formError.hidden = false; return;
+      }
+      if (!endpoint) { formError.textContent = 'The waitlist is not configured yet.'; formError.hidden = false; return; }
+      formError.hidden = true;
+      submit.disabled = true; submit.textContent = 'Joining…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            email,
+            list: 'pro',
+            region: india ? 'India (₹49)' : 'International ($5)',
+            _subject: 'New letitcook PRO waitlist signup',
+            _captcha: 'false',
+            _template: 'table',
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        stepForm.hidden = true; stepDone.hidden = false;
+      } catch {
+        formError.textContent = 'Something went wrong. Please try again.'; formError.hidden = false;
+        submit.disabled = false; submit.textContent = 'Join the Pro waitlist';
+      }
+    });
+
+    // ---- Checkout (PUBLIC_PRO_MODE=checkout) -----------------------------
     let paddleReady: Promise<PaddleGlobal> | null = null;
-    function loadPaddle(): Promise<PaddleGlobal> {
+    const loadPaddle = (): Promise<PaddleGlobal> => {
       paddleReady ??= new Promise((resolve, reject) => {
         const s = document.createElement('script');
         s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
@@ -142,10 +227,12 @@ const PRICE_USD = '$5';
         document.head.appendChild(s);
       });
       return paddleReady;
-    }
+    };
+    const showError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
 
-    $('[data-buy]').addEventListener('click', async () => {
+    card.querySelector('[data-buy]')!.addEventListener('click', async () => {
       errorEl.hidden = true;
+      if (mode !== 'checkout') return openModal();
       if (india) {
         if (!razorpayUrl) return showError('Checkout is not configured yet.');
         window.location.href = razorpayUrl;
@@ -153,8 +240,7 @@ const PRICE_USD = '$5';
       }
       if (!paddleToken || !paddlePrice) return showError('Checkout is not configured yet.');
       try {
-        const P = await loadPaddle();
-        P.Checkout.open({ items: [{ priceId: paddlePrice, quantity: 1 }] });
+        (await loadPaddle()).Checkout.open({ items: [{ priceId: paddlePrice, quantity: 1 }] });
       } catch {
         showError("Couldn't open checkout. Please try again.");
       }

@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
 </section>
 <footer class="section">
   <div class="container inner">
-    <span>© {year} letitcook · Made by Kriti in Bengaluru</span>
+    <span>© {year} letitcook · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
     <span>Not affiliated with Anthropic, OpenAI or Cursor.</span>
   </div>
 </footer>
@@ -25,4 +25,6 @@ const year = new Date().getFullYear();
     padding-block: 24px 36px; display: flex; flex-wrap: wrap; gap: 12px;
     justify-content: space-between; font-size: 13px; color: var(--faint);
   }
+  .inner a { color: var(--muted); text-underline-offset: 3px; }
+  .inner a:hover { color: var(--text-strong); }
 </style>
