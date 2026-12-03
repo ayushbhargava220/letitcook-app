@@ -1,6 +1,16 @@
 ---
-const downloadUrl = import.meta.env.PUBLIC_DOWNLOAD_URL || '#';
-const checkoutUrl = import.meta.env.PUBLIC_PRO_CHECKOUT_URL || '#';
+// India  -> ₹49 via Razorpay Payment Page (UPI, cards)
+// Others -> $5  via Paddle overlay checkout (cards, Apple Pay, PayPal)
+// Country comes from /api/geo (Vercel header); falls back to the browser's time zone.
+const env = import.meta.env;
+const downloadUrl = env.PUBLIC_DOWNLOAD_URL || '#';
+const razorpayUrl = env.PUBLIC_RAZORPAY_PAGE_URL || '';
+const paddleToken = env.PUBLIC_PADDLE_CLIENT_TOKEN || '';
+const paddlePriceId = env.PUBLIC_PADDLE_PRICE_ID || '';
+const paddleEnv = env.PUBLIC_PADDLE_ENV || 'production';
+
+const PRICE_INR = '₹49';
+const PRICE_USD = '$5';
 ---
 <section id="pricing" class="section">
   <div class="container section-pad stack">
@@ -18,18 +28,35 @@ const checkoutUrl = import.meta.env.PUBLIC_PRO_CHECKOUT_URL || '#';
         </ul>
         <a href={downloadUrl} class="btn btn-ghost">Download</a>
       </div>
-      <div class="plan pro">
+
+      <div
+        class="plan pro"
+        data-pricing
+        data-razorpay-url={razorpayUrl}
+        data-paddle-token={paddleToken}
+        data-paddle-price={paddlePriceId}
+        data-paddle-env={paddleEnv}
+      >
         <div>
           <p class="name">Pro <span class="mono tag">LAUNCH PRICE</span></p>
-          <p class="price">$10 <span class="once">one-time</span></p>
+          <p class="price">
+            <span data-price-intl>{PRICE_USD}</span><span data-price-in hidden>{PRICE_INR}</span>
+            <span class="once">one-time</span>
+          </p>
         </div>
         <ul class="muted">
           <li>Everything in Free</li>
-          <li>Phone notifications when tasks finish</li>
           <li>Alerts when an agent needs your input</li>
+          <li>Phone notifications (coming soon)</li>
           <li>All future updates</li>
         </ul>
-        <a href={checkoutUrl} class="btn btn-primary">Get Pro</a>
+        <button type="button" class="btn btn-primary" data-buy>Get Pro</button>
+        <p class="fine">
+          <span data-note-intl>Cards, Apple Pay &amp; PayPal. Licence key emailed instantly.</span>
+          <span data-note-in hidden>UPI &amp; cards via Razorpay. Licence key emailed instantly.</span>
+          <button type="button" class="switch" data-switch>In India? Pay in ₹</button>
+        </p>
+        <p class="error" role="alert" data-error hidden></p>
       </div>
     </div>
   </div>
@@ -47,8 +74,90 @@ const checkoutUrl = import.meta.env.PUBLIC_PRO_CHECKOUT_URL || '#';
   .name { color: var(--text-strong); font-weight: 600; }
   .tag { font-size: 12px; color: var(--accent); margin-left: 6px; }
   .price { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; color: var(--text-strong); }
-  .once { font-size: 15px; font-weight: 400; color: var(--faint); letter-spacing: 0; }
+  .once { font-size: 15px; font-weight: 400; color: var(--faint); letter-spacing: 0; margin-left: 6px; }
   ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
   li::before { content: '✓'; color: var(--text); margin-right: 10px; }
   .plan .btn { margin-top: auto; }
+  .fine { font-size: 13px; color: var(--faint); display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .switch {
+    background: none; border: 0; padding: 0; color: var(--muted); font: inherit;
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .switch:hover { color: var(--text-strong); }
+  .error { font-size: 13px; color: #ff9b78; }
+  [hidden] { display: none !important; }
 </style>
+
+<script>
+  type PaddleGlobal = {
+    Environment: { set(env: string): void };
+    Initialize(opts: { token: string }): void;
+    Checkout: { open(opts: { items: { priceId: string; quantity: number }[] }): void };
+  };
+
+  const card = document.querySelector<HTMLElement>('[data-pricing]');
+  if (card) setup(card);
+
+  function setup(card: HTMLElement) {
+    const { razorpayUrl, paddleToken, paddlePrice, paddleEnv } = card.dataset;
+    const $ = (sel: string) => card.querySelector<HTMLElement>(sel)!;
+    const errorEl = $('[data-error]');
+    let india = false;
+
+    function render() {
+      $('[data-price-in]').hidden = !india;
+      $('[data-price-intl]').hidden = india;
+      $('[data-note-in]').hidden = !india;
+      $('[data-note-intl]').hidden = india;
+      $('[data-switch]').textContent = india ? 'Outside India? Pay in $' : 'In India? Pay in ₹';
+    }
+
+    const tzIndia = () => {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta';
+    };
+
+    fetch('/api/geo')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((g: { country?: string }) => { india = g.country ? g.country === 'IN' : tzIndia(); })
+      .catch(() => { india = tzIndia(); })
+      .finally(render);
+
+    $('[data-switch]').addEventListener('click', () => { india = !india; render(); });
+
+    const showError = (msg: string) => { errorEl.textContent = msg; errorEl.hidden = false; };
+
+    let paddleReady: Promise<PaddleGlobal> | null = null;
+    function loadPaddle(): Promise<PaddleGlobal> {
+      paddleReady ??= new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js';
+        s.onload = () => {
+          const P = (window as unknown as { Paddle: PaddleGlobal }).Paddle;
+          if (paddleEnv === 'sandbox') P.Environment.set('sandbox');
+          P.Initialize({ token: paddleToken! });
+          resolve(P);
+        };
+        s.onerror = () => { paddleReady = null; reject(new Error('load failed')); };
+        document.head.appendChild(s);
+      });
+      return paddleReady;
+    }
+
+    $('[data-buy]').addEventListener('click', async () => {
+      errorEl.hidden = true;
+      if (india) {
+        if (!razorpayUrl) return showError('Checkout is not configured yet.');
+        window.location.href = razorpayUrl;
+        return;
+      }
+      if (!paddleToken || !paddlePrice) return showError('Checkout is not configured yet.');
+      try {
+        const P = await loadPaddle();
+        P.Checkout.open({ items: [{ priceId: paddlePrice, quantity: 1 }] });
+      } catch {
+        showError("Couldn't open checkout. Please try again.");
+      }
+    });
+  }
+</script>
