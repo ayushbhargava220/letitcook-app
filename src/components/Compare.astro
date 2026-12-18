@@ -1,0 +1,51 @@
+---
+// ✓ yes · ✕ no · ~ partly
+const cols = ['letitcook', 'caffeinate', 'Amphetamine'];
+const rows: [string, string[]][] = [
+  ['Works with the lid closed', ['✓', '✕', '✓']],
+  ['Knows when your agent is working', ['✓', '✕', '✕']],
+  ['Lets the Mac sleep when the agent is done', ['✓', '✕', '~']],
+  ['Tells you when the agent finishes or needs you', ['✓', '✕', '✕']],
+  ['Battery, heat and time limits', ['✓', '✕', '~']],
+  ['Free and open source', ['✓', '✓', '✕']],
+];
+---
+<section id="compare" class="section">
+  <div class="container section-pad">
+    <p class="mono eyebrow">WHY NOT JUST CAFFEINATE?</p>
+    <h2 class="h2">Keep-awake tools were made<br />before agents existed.</h2>
+    <p class="muted lead">They keep your Mac up on a timer, or forever. letitcook follows the agent itself, so it never stays awake for nothing.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th>{cols.map((c, i) => <th class={i === 0 ? 'us' : ''}>{c}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(([label, vals]) => (
+            <tr>
+              <td>{label}</td>
+              {vals.map((v, i) => (
+                <td class={`v ${i === 0 ? 'us' : ''} ${v === '✓' ? 'yes' : v === '✕' ? 'no' : 'part'}`}
+                    aria-label={v === '✓' ? 'Yes' : v === '✕' ? 'No' : 'Partly'}>{v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="faint foot">~ = partly, or only with manual setup.</p>
+  </div>
+</section>
+
+<style>
+  .eyebrow { font-size: 12px; color: var(--accent); margin-bottom: 14px; letter-spacing: .08em; }
+  .lead { margin-top: 14px; max-width: 560px; }
+  .table-wrap { margin-top: 40px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 15px; }
+  th, td { padding: 14px 18px; border-top: 1px solid var(--line); text-align: left; }
+  thead th { border-top: 0; font-weight: 500; color: var(--muted); font-size: 14px; }
+  th.us { color: var(--text-strong); }
+  td.v { text-align: center; width: 140px; font-size: 16px; }
+  thead th:not(:first-child) { text-align: center; }
+  .us { background: rgba(255,122,69,.06); }
+  .yes { color: #4ade80; } .no { color: var(--faint); } .part { color: #facc15; }
+  .foot { font-size: 13px; margin-top: 12px; }
+</style>

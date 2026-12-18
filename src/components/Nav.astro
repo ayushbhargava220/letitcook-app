@@ -5,11 +5,11 @@ import Logo from './Logo.astro';
   <div class="container inner">
     <a href="/#top" class="brand"><Logo /> letitcook</a>
     <nav aria-label="Main">
-      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
       <a href="/#security">Security</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/#waitlist">Waitlist</a>
-      <a href="/#download" class="btn btn-primary btn-sm">Download</a>
+      <a href="/#faq">FAQ</a>
+      <a href="https://github.com/ayushbhargava220/letitcook-app">GitHub</a>
+      <a href="/#install" class="btn btn-primary btn-sm">Download</a>
     </nav>
   </div>
 </header>
@@ -35,6 +35,6 @@ import Logo from './Logo.astro';
   nav a:not(.btn):hover { color: var(--text-strong); }
   @media (max-width: 640px) {
     nav { gap: 16px; }
-    nav a:not(.btn):not([href="/#waitlist"]) { display: none; }
+    nav a:not(.btn):not([href^="https://github"]) { display: none; }
   }
 </style>

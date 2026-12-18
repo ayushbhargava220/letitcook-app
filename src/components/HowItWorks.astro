@@ -1,0 +1,47 @@
+---
+const steps = [
+  {
+    n: '1',
+    title: 'Start your agent',
+    body: 'Run Claude Code, Codex or Cursor like you always do. The menu bar icon turns into a flame while they work.',
+    code: '$ claude "refactor payments and run all tests"',
+  },
+  {
+    n: '2',
+    title: 'Close the lid and go',
+    body: 'Your Mac stays awake with the display off and the screen locked. Throw it in your bag, get coffee, go home.',
+    code: '● Keeping your Mac awake · lid closed',
+  },
+  {
+    n: '3',
+    title: 'Come back to finished work',
+    body: 'You get a notification when the agent finishes or needs you. Then the Mac goes back to normal sleep by itself.',
+    code: '✓ claude finished · 640/640 tests passed',
+  },
+];
+---
+<section id="how" class="section">
+  <div class="container section-pad">
+    <p class="mono eyebrow">HOW IT WORKS</p>
+    <h2 class="h2">Nothing to switch on.<br />Nothing to forget to switch off.</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <span class="n mono">{s.n}</span>
+          <h3>{s.title}</h3>
+          <p class="muted">{s.body}</p>
+          <code class="mono">{s.code}</code>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .eyebrow { font-size: 12px; color: var(--accent); margin-bottom: 14px; letter-spacing: .08em; }
+  .steps { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  li { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: var(--bg-raised); display: flex; flex-direction: column; gap: 10px; }
+  .n { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: rgba(255,122,69,.12); color: var(--accent); font-size: 14px; }
+  h3 { font-size: 19px; font-weight: 600; color: var(--text-strong); letter-spacing: -0.02em; }
+  code { margin-top: auto; font-size: 12.5px; color: var(--muted); background: var(--bg-panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: nowrap; }
+</style>

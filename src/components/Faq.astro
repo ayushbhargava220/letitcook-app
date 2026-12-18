@@ -1,0 +1,40 @@
+---
+const faqs: [string, string][] = [
+  ['Is it really free?', "Yes. letitcook is free and open source under the MIT licence. There's no paid version, no account and no trial. If you'd like to help, star the repo, report bugs or tell a friend."],
+  ['Does it read my code or prompts?', "No. It only checks whether an agent is working, idle or waiting for you. It never opens your files, prompts, terminal output or API keys, and it sends nothing over the internet. You can check this in the source code."],
+  ['Why does setup ask for my password?', "macOS only lets the admin change lid-close sleep. letitcook asks once to add a single rule that allows exactly two commands: keep-awake on and keep-awake off. Nothing else runs as admin."],
+  ['Why does macOS say it can\'t verify the app?', "letitcook is an independent app and isn't notarized by Apple yet. Open it once from System Settings › Privacy & Security › Open Anyway, or install with Homebrew, which handles this for you."],
+  ['Is it safe to keep a closed Mac awake in a bag?', "letitcook turns the display off, keeps the Mac locked, and stops at low battery (20% by default), high temperature or after a time limit (8 hours by default). Still, a closed Mac in a tight bag can get warm, so give it some air on long runs."],
+  ['Which agents does it work with?', "Claude Code (precisely, through its hooks), plus Codex and Cursor's agent. More are coming, and you can open an issue to ask for yours."],
+  ['How do I uninstall it?', "Settings › Privacy › Remove everything restores sleep and deletes every piece letitcook added. With Homebrew: brew uninstall --zap --cask letitcook."],
+];
+---
+<section id="faq" class="section">
+  <div class="container section-pad wrap">
+    <div>
+      <p class="mono eyebrow">FAQ</p>
+      <h2 class="h2">Questions,<br />answered.</h2>
+    </div>
+    <div class="list">
+      {faqs.map(([q, a]) => (
+        <details>
+          <summary>{q}<span aria-hidden="true">+</span></summary>
+          <p class="muted">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: start; }
+  .eyebrow { font-size: 12px; color: var(--accent); margin-bottom: 14px; letter-spacing: .08em; }
+  .list { grid-column: span 2; border-bottom: 1px solid var(--line); }
+  @media (max-width: 760px) { .list { grid-column: auto; } }
+  details { border-top: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; font-weight: 500; color: var(--text-strong); font-size: 17px; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { color: var(--faint); transition: transform .2s; font-size: 20px; line-height: 1; }
+  details[open] summary span { transform: rotate(45deg); color: var(--accent); }
+  details p { padding: 0 0 20px; max-width: 680px; }
+</style>

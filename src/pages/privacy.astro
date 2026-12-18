@@ -3,7 +3,7 @@ import Legal from '../layouts/Legal.astro';
 const OWNER = 'Ayush Bhargava';
 const CONTACT = 'ayushbhargava2205@gmail.com';
 ---
-<Legal title="Privacy policy" updated="3 December 2026">
+<Legal title="Privacy policy" updated="18 December 2026">
   <p>
     letitcook is a Mac app and website made by {OWNER}, an independent developer based in Bengaluru, India
     ("we", "us"). This policy explains what we collect, why, and what you can ask us to do with it.
@@ -15,39 +15,29 @@ const CONTACT = 'ayushbhargava2205@gmail.com';
   <ul>
     <li><strong>No accounts, no analytics, no telemetry.</strong> The app doesn't send usage data, crash reports or anything else to us.</li>
     <li><strong>It never reads your code, prompts, terminal output or API keys.</strong> To know whether an AI agent is working, it looks at process names and CPU use on your Mac, and, if you connect Claude Code, a small status file per session (working, waiting or idle, plus the session's folder path). All of this stays on your Mac.</li>
-    <li><strong>Settings and licence keys are stored only on your Mac.</strong> Licence keys are checked offline; the app doesn't contact a server to verify them.</li>
-    <li><strong>System changes are limited and reversible.</strong> With your permission, the app installs a rule or helper that can turn macOS's "disable sleep" setting on and off, and nothing else. Uninstalling removes it.</li>
+    <li><strong>Settings are stored only on your Mac.</strong> The app has no account and never contacts a server.</li>
+    <li><strong>System changes are limited and reversible.</strong> With your permission, the app adds one rule that lets it turn macOS's "disable sleep" setting on and off, and nothing else, plus a small check that restores sleep if the app stops. Settings › Privacy & Security › Remove everything undoes all of it.</li>
+    <li><strong>Activity log.</strong> The app keeps a short log on your Mac of when it kept your Mac awake and why it stopped, so you can see what it did. It never leaves your Mac and you can clear it any time.</li>
   </ul>
 
   <h2>The website</h2>
   <ul>
-    <li><strong>Waitlists.</strong> If you join the waitlist or the Pro waitlist, we collect your email address, which list you joined, and (for Pro) whether you're in India or elsewhere so we can send the right price. We use it only to email you about letitcook launches and updates.</li>
-    <li><strong>Your country.</strong> To show prices in rupees or dollars, the site reads the country our host (Vercel) detects from your connection. We don't store it, or your IP address.</li>
+    <li><strong>Update emails.</strong> If you sign up for updates, we collect your email address and use it only to email you about letitcook releases.</li>
     <li><strong>Server logs.</strong> Our host keeps standard, short-lived technical logs (such as IP address and browser type) to run and secure the site.</li>
     <li><strong>Cookies.</strong> We don't use advertising or tracking cookies.</li>
   </ul>
 
-  <h2>Purchases (when Pro is available)</h2>
-  <p>
-    Payments are handled by <strong>Paddle</strong> (outside India), which acts as the merchant of record, or
-    <strong>Razorpay</strong> (in India). They collect and process your payment details under their own privacy
-    policies; we never see your card or UPI details. We receive your email address, order ID, amount and country
-    so we can email you a licence key and give support.
-  </p>
-
   <h2>Who processes data for us</h2>
   <ul>
     <li><strong>Vercel</strong> hosts the website.</li>
-    <li><strong>FormSubmit</strong> delivers waitlist sign-ups to our inbox.</li>
-    <li><strong>Resend</strong> sends licence-key emails (once Pro is available).</li>
-    <li><strong>Paddle</strong> and <strong>Razorpay</strong> process payments (once Pro is available).</li>
+    <li><strong>FormSubmit</strong> delivers update sign-ups to our inbox.</li>
+    <li><strong>GitHub</strong> hosts the source code and the app downloads.</li>
   </ul>
   <p>Some of these services are outside India, so your data may be processed in other countries. We don't sell your data or share it for advertising.</p>
 
   <h2>How long we keep it</h2>
   <p>
-    We keep waitlist emails until letitcook launches the product you signed up for and for a reasonable time after,
-    or until you ask us to delete them. Purchase records are kept as long as the law requires for tax and accounting.
+    We keep update-list emails until you unsubscribe or ask us to delete them.
   </p>
 
   <h2>Your rights</h2>

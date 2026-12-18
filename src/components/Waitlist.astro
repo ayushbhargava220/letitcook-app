@@ -3,12 +3,12 @@
 ---
 <div id="waitlist" class="waitlist">
   <form data-waitlist novalidate>
-    <label for="wl-email">Join the waitlist — Windows support and Pro launch updates</label>
+    <label for="wl-email">Get updates — new features and Windows support</label>
     <div class="row">
       <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
       <!-- Honeypot: real users never see or fill this -->
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
-      <button type="submit" class="btn btn-accent">Join waitlist</button>
+      <button type="submit" class="btn btn-accent">Notify me</button>
     </div>
     <p class="status" role="status" aria-live="polite"></p>
   </form>
@@ -85,7 +85,7 @@
       } catch {
         status.textContent = 'Something went wrong. Please try again.';
         button.disabled = false;
-        button.textContent = 'Join waitlist';
+        button.textContent = 'Notify me';
       }
     });
   }

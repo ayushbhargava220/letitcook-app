@@ -1,15 +1,23 @@
 ---
-const rows = [
-  ['Minimal helper', 'A signed helper that can toggle one power setting. No shell, no arbitrary commands.'],
-  ['Always restored', 'Normal sleep returns if the app quits, crashes or the Mac restarts.'],
-  ['Private by design', 'Never reads your code, prompts, terminal output or API keys. No telemetry.'],
-  ['Clean uninstall', 'Removing the app removes the helper and every setting it changed.'],
+const sourceUrl = 'https://github.com/ayushbhargava220/letitcook-app';
+const rows: [string, string][] = [
+  ['One narrow permission', 'Setup asks for your password once and adds a single rule that allows exactly two commands: keep-awake on and keep-awake off. Nothing else runs as admin, and the app shows you the rule before you agree.'],
+  ['Always restored', 'Normal sleep comes back when your agent finishes, when you quit, within 60 seconds of a crash, and after a restart.'],
+  ['Private by design', 'It never reads your code, prompts, terminal output or API keys, and sends nothing anywhere. No accounts, no analytics.'],
+  ['Open source, verified builds', 'Every release is built from the public code by GitHub Actions and checked against its SHA-256 checksum before it installs.'],
+  ['You can see everything', 'Settings › Privacy & Security lists every change on your Mac and a log of when it kept your Mac awake.'],
+  ['Clean uninstall', '"Remove everything" restores sleep and deletes the rule, the safety check and the Claude Code hooks in one step.'],
 ];
 ---
 <section id="security" class="container wrap">
   <div class="intro">
-    <h2 class="h2">Built to be trusted<br />with system access.</h2>
-    <p class="muted">Preventing lid-close sleep needs one privileged setting. Here's exactly how letitcook handles it.</p>
+    <h2 class="h2">Built to be trusted<br />with your Mac.</h2>
+    <p class="muted">Keeping a Mac awake with the lid closed needs one system setting. Here's exactly how letitcook handles it.</p>
+    <a class="src" href={sourceUrl}>Read the source code →</a>
+    <p class="note muted">
+      letitcook is a free, independent beta and isn't notarized by Apple yet, so macOS shows a generic warning
+      during setup. The code is public so you don't have to take our word for it.
+    </p>
   </div>
   <dl>
     {rows.map(([k, v]) => (
@@ -24,8 +32,11 @@ const rows = [
 <style>
   .wrap { padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px; }
   .intro { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .src { color: var(--text); text-underline-offset: 3px; font-size: 15px; }
+  .src:hover { color: var(--accent); }
+  .note { font-size: 14px; }
   dl { flex: 1 1 520px; min-width: 0; margin: 0; border-bottom: 1px solid var(--line); }
   .row { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 18px 0; border-top: 1px solid var(--line); }
-  dt { flex: 0 0 180px; color: var(--text-strong); font-weight: 500; }
+  dt { flex: 0 0 200px; color: var(--text-strong); font-weight: 500; }
   dd { flex: 1 1 260px; margin: 0; }
 </style>
