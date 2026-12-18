@@ -1,6 +1,6 @@
 # letitcook — website
 
-Landing page for [letitcook](https://github.com/ayushbhargava220/letitcook-app), the free and open-source Mac app
+Landing page for [letitcook](https://github.com/ayushbhargava220/letitcook), the free and open-source Mac app
 that keeps your Mac awake with the lid closed while AI coding agents work.
 
 Built with [Astro](https://astro.build) as a static site. Deploys to Vercel with no server code.
@@ -18,7 +18,7 @@ npm run build    # outputs to dist/
 | Variable | What it does |
 |---|---|
 | `PUBLIC_WAITLIST_ENDPOINT` | Where "Get updates" sign-ups are sent (FormSubmit). |
-| `PUBLIC_DOWNLOAD_URL` | Optional. The Download button defaults to `github.com/ayushbhargava220/letitcook-app/releases/latest/download/LetItCook.zip`. |
+| `PUBLIC_DOWNLOAD_URL` | Optional. The Download button defaults to `github.com/ayushbhargava220/letitcook/releases/latest/download/LetItCook.zip`. |
 
 ## Install options shown on the page
 
