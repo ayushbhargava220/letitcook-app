@@ -8,7 +8,18 @@ const faqs: [string, string][] = [
   ['Which agents does it work with?', "Claude Code (precisely, through its hooks), plus Codex and Cursor's agent. More are coming, and you can open an issue to ask for yours."],
   ['How do I uninstall it?', "Settings › Privacy › Remove everything restores sleep and deletes every piece letitcook added. With Homebrew: brew uninstall --zap --cask letitcook."],
 ];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
 ---
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 <section id="faq" class="section">
   <div class="container section-pad wrap">
     <div>

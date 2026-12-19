@@ -1,6 +1,6 @@
 #!/bin/bash
 # letitcook installer.
-#   curl -fsSL https://letitcook.app/install.sh | bash
+#   curl -fsSL https://www.getletitcook.com/install.sh | bash
 #
 # What it does (read it before running — that's the point):
 #   1. Downloads the latest LetItCook.zip and its SHA-256 checksum from GitHub Releases,
